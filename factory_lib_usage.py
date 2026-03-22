@@ -1,4 +1,9 @@
-from factory import send_notification, Notification, notificationTypeToSystemMap
+from factory import send_notification, Notification, NotificationCreator
+
+
+class SlackNotificationCreator(NotificationCreator):
+    def createNotification(self):
+        return Slack()
 
 class Slack(Notification):
     def __init__(self) -> None:
@@ -8,7 +13,6 @@ class Slack(Notification):
     def send(self, message):
         return print(self.baseNotification.format(notificationType=self.notificationType, message=message))
 
-notificationTypeToSystemMap['Slack'] = Slack
 
-send_notification('Email', 'order shipped')
+send_notification(SlackNotificationCreator(), 'order shipped')
 
